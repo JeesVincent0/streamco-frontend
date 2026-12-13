@@ -18,9 +18,9 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "streamco-avatar-2026.s3.us-east-1.amazonaws.com",
+        hostname: "res.cloudinary.com",
         port: "",
-        pathname: "/**",
+        pathname: "/dh2rokl6s/**",
       },
       {
         protocol: "https",
