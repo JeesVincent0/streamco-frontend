@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { History } from "lucide-react";
+import { Suspense, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 
+import TransactionHistoryTable from "@/components/molecules/advertiser/TransactionHistoryTable";
 import WalletNavBar from "@/components/molecules/advertiser/WalletNavBar";
 import AddMoneyDialog from "@/components/organisms/advertiser/AddMoneyDialog";
 import GlobalErrorDialog from "@/components/organisms/GlobalActionDialog";
@@ -12,10 +13,12 @@ import { ADVERTISER_ROUTES } from "@/constants/routers";
 import { stripeReturnSchema } from "@/features/advertiser/validators";
 import { useWalletTopUp } from "@/hooks/use-wallet-top-up";
 import { getApiError } from "@/lib/api-error";
-import { useGetWalletQuery } from "@/lib/service/advertisre-api";
+import { useGetWalletQuery, walletApi } from "@/lib/service/advertisre-api";
+import { AppDispatch } from "@/lib/store";
 
 const WalletPage = () => {
-  const { data: wallet, error, isFetching, refetch } = useGetWalletQuery();
+  const { data: wallet, error, isFetching } = useGetWalletQuery();
+  const dispatch = useDispatch<AppDispatch>();
   const topUp = useWalletTopUp();
   const { errorCode, verify } = topUp;
   const [isAddMoneyOpen, setIsAddMoneyOpen] = useState(false);
@@ -53,7 +56,9 @@ const WalletPage = () => {
         wallet={wallet}
         isFetching={isFetching}
         errorMessage={walletError?.message}
-        onRefresh={refetch}
+        onRefresh={() =>
+          dispatch(walletApi.util.invalidateTags(["Wallet", "Transactions"]))
+        }
         onAddMoney={() => setIsAddMoneyOpen(true)}
       />
 
@@ -67,11 +72,14 @@ const WalletPage = () => {
         />
       )}
 
-      {/* Transaction history goes here */}
-      <section className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-6 py-16 text-center">
-        <History className="size-8 text-neutral-400" aria-hidden />
-        <h2 className="font-semibold">Transaction history</h2>
-        <p className="text-sm text-neutral-500">Coming soon</p>
+      <section aria-labelledby="transaction-history" className="space-y-4">
+        <h2 id="transaction-history" className="text-lg font-semibold">
+          Transaction history
+        </h2>
+        {/* Required by `useSearchParams` in a production build */}
+        <Suspense>
+          <TransactionHistoryTable />
+        </Suspense>
       </section>
     </AdminHeaderTemplate>
   );

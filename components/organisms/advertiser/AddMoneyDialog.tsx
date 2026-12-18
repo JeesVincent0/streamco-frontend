@@ -113,7 +113,9 @@ const AddMoneyDialog = ({ isOpen, onOpenChange, topUp }: Props) => {
         </DialogPortal>
       )}
       <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        // Above the Stripe backdrop: it mounts later, so at the same z-index it
+        // would cover the card fields.
+        className="z-60 max-h-[calc(100dvh-2rem)] overflow-y-auto"
         showCloseButton={!isBusy}
         // A stray click must not throw away a payment in progress.
         onInteractOutside={(event) => {
