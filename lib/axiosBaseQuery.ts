@@ -36,7 +36,14 @@ export const axiosBaseQuery =
       if (status === 401) {
         try {
           await axiosIntance.post("/auth/refresh-token");
+        } catch {
+          api.dispatch(logout());
+          return {
+            error: { status: 401, data: "Session expired" },
+          };
+        }
 
+        try {
           const retryResult = await axiosIntance({
             url,
             method,
@@ -46,10 +53,21 @@ export const axiosBaseQuery =
           });
 
           return { data: retryResult.data };
-        } catch {
-          api.dispatch(logout());
+        } catch (retryError: unknown) {
+          const { response } = retryError as {
+            response?: { status: number; data: unknown };
+          };
+
+          if (response?.status === 401) {
+            api.dispatch(logout());
+            return {
+              error: { status: 401, data: "Session expired" },
+            };
+          }
+
+          // The session is fine: report what really went wrong.
           return {
-            error: { status: 401, data: "Session expired" },
+            error: { status: response?.status, data: response?.data },
           };
         }
       }

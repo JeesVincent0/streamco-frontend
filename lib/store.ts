@@ -6,7 +6,7 @@ import { adminApi } from "./service/adminApi";
 import { settingApi } from "./service/user-api/settingsApi";
 import { channelApi } from "./service/user-api/channelApi";
 import { liveApi } from "./service/user-api/liveApi";
-import { scheduledLiveApi } from "./service/advertisre-api";
+import { scheduledLiveApi, walletApi } from "./service/advertisre-api";
 import { auctionApi } from "./service/advertisre-api/auction.api";
 
 const rootReducer = combineReducers({
@@ -16,6 +16,7 @@ const rootReducer = combineReducers({
   [adminApi.reducerPath]: adminApi.reducer,
   [settingApi.reducerPath]: settingApi.reducer,
   [auctionApi.reducerPath]: auctionApi.reducer,
+  [walletApi.reducerPath]: walletApi.reducer,
   [channelApi.reducerPath]: channelApi.reducer,
   [categoryApi.reducerPath]: categoryApi.reducer,
   [scheduledLiveApi.reducerPath]: scheduledLiveApi.reducer,
@@ -32,6 +33,7 @@ export const store = configureStore({
       adminApi.middleware,
       settingApi.middleware,
       auctionApi.middleware,
+      walletApi.middleware,
       channelApi.middleware,
       categoryApi.middleware,
       scheduledLiveApi.middleware,

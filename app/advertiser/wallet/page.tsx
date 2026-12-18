@@ -1,7 +1,7 @@
-import ComingSoon from "@/components/molecules/common/CommingSoon";
+import WalletPage from "@/components/organisms/advertiser/WalletPage";
 
 const page = () => {
-  return <ComingSoon />;
+  return <WalletPage />;
 };
 
 export default page;
